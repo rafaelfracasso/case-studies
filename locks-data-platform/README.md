@@ -15,7 +15,7 @@ Key numbers (details and dates in [Results](#results)):
 
 - **19** source systems, **59** DAGs
 - **832** tables in silver and **107** in gold, about **240 million** rows in silver
-- Every gold table updated within the previous 24 hours at the last measurement
+- Hourly loads, **99.4%** run success, no table waiting more than **2 h** at the last check
 
 ## Context and problem
 
@@ -116,9 +116,10 @@ Two operational problems shaped how the platform measures itself and how it stay
 | Rows | ~240 million in silver, ~24 million in gold | Lakehouse operations table, 2026-12-10 |
 | DAGs | 59 (35 ingestion, 17 silver, 4 gold, 3 operations) | Repository, 2026-12-07 |
 | Declared models | 955 YAML models (848 silver, 107 gold) | Repository, 2026-12-10 |
-| Gold freshness | All gold tables updated in the previous 24 h | Lakehouse operations table, 2026-12-10 |
-| Silver freshness | 85% of 2,524 table-by-company rows updated in the previous 24 h | Lakehouse operations table, 2026-12-10 |
-| Run success | 99.4% (501 of 504 recent runs) | Panel data, sample from 2026-12-01 to 2026-12-07 |
+| Load cadence | Hourly or more often | DAG schedules |
+| Run success | 99.4% (501 of 504 runs) | Panel data, 2026-12-01 to 2026-12-07 |
+| Pipeline freshness | 93% of tables up to date; no wait above 2 h | Panel snapshot, 2026-12-07 |
+| Gold coverage | 107 of 107 gold tables loaded on the day measured | Lakehouse operations table, 2026-12-10 |
 | Run duration | ~5 min median, ~25 min p90 | Panel data, 2026-12-07 |
 | Iceberg maintenance | ~550 tables, 8 in parallel | Maintenance job configuration, Dec 2026 |
 | Development pace | 214 commits in 7 weeks | Airflow 3 repository, 2026-10-22 to 2026-12-10 |
@@ -127,7 +128,7 @@ Loads run every hour or more often, and freshness is measured per table instead 
 
 ## What didn't work, limitations and next steps
 
-**"Late" was the wrong signal at first.** An early freshness flag marked tables as late during normal load cycles and after compaction snapshots, which made it useless as an alert. Freshness is now measured as the wait since the oldest unprocessed change, and the results above say "updated in the last 24 hours", not "not late". The details are in the [data status panel](../data-status-panel/) case study.
+**"Late" was the wrong signal at first.** An early freshness flag marked tables as late during normal load cycles and after compaction snapshots, which made it useless as an alert. Freshness is now measured as the wait since the oldest unprocessed change, not as the age of a table, and the results above use that measure. The details are in the [data status panel](../data-status-panel/) case study.
 
 **No savings figure for maintenance.** The maintenance project was motivated by a measurement (about 40 million GETs per day on one table), but I did not measure the cost after it. I report the cause, not a saving.
 

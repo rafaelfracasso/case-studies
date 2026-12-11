@@ -96,7 +96,7 @@ The first version had a "late" flag per table. It fired all the time: during nor
 
 The fix was to change the question. Instead of "how old is this table?", the rule now asks "how long has the oldest change in the previous layer been waiting to be processed here?". A table that is between scheduled runs, with nothing new upstream, is not waiting for anything, so it is not late. Thresholds of 2 hours (amber) and 6 hours (red) apply to that wait. Only a DAG failure cuts the trail.
 
-The same lesson carried into how the platform reports itself: numbers in the data platform case study say "updated in the last 24 hours", not "not late", because the old flag was never a service level.
+The same lesson carried into how the platform reports itself: freshness in the data platform case study is reported as the wait since the oldest unprocessed change, not with the old flag, which was never a service level.
 
 ## Results
 
