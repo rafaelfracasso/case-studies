@@ -7,7 +7,7 @@ An open-source lakehouse (Apache Iceberg, Nessie, MinIO, PySpark, Airflow, Trino
 ## At a glance
 
 - **Role:** data engineer, main author (ingestion, layers, star schema, reconciliation, orchestration, deployment)
-- **Period:** 2025–2026
+- **Period:** since May 2026, still in active development
 - **Stack:** PySpark on OpenShift (Kubernetes), Apache Iceberg, Project Nessie, MinIO, Apache Airflow, Trino
 - **Scale:** 36 source tables; 7 of them add up to ~1.1 billion rows, the largest with ~187 million
 - **Model:** star schema with 5 fact tables and 8 dimensions

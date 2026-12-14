@@ -7,7 +7,7 @@ A proof of concept (POC), running in a test environment, that lets people search
 ## At a glance
 
 - **Role:** designed and led the POC (architecture, ingestion, graph modeling, search, divergence radar, review tool). The retrieval engine is LightRAG, an open-source project by third parties. The legal opinions are written by the court's case-law unit, not by me or by the tool.
-- **Period:** 2026
+- **Period:** since Dec 2025 (first RAG version); knowledge graph and divergence radar built from Jun to Dec 2026
 - **Stack:** LightRAG (third-party, open source), Neo4j, PostgreSQL with pgvector, Azure OpenAI, FastAPI, Angular, Airflow, Docker, Python
 - **Status:** proof of concept in a test environment, in use by the case-law unit for divergence review and evolving toward a product. **It is not in production.**
 
